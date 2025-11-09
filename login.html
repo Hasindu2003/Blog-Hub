@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Login - Blog Hub</title>
+	<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+	<link rel="stylesheet" href="./assets/styles.css" />
+	<script defer src="./assets/app.js"></script>
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<a href="/index.html" class="logo">Blog Hub</a>
+			<nav class="nav">
+				<a id="nav-home" href="/index.html">Home</a>
+				<a id="nav-editor" href="/editor.html" class="auth-only hidden">New Post</a>
+				<a id="nav-login" href="/login.html" class="guest-only">Login</a>
+				<a id="nav-register" href="/register.html" class="guest-only">Register</a>
+				<span class="nav-spacer"></span>
+				<div class="user-menu auth-only hidden">
+					<button id="user-menu-toggle" class="user-menu-btn">
+						<img id="nav-avatar" class="nav-avatar" alt="avatar" />
+						<span id="nav-username" class="nav-username"></span>
+						<span class="dropdown-arrow">▼</span>
+					</button>
+					<input type="file" id="nav-avatar-input" class="hidden" accept="image/*" />
+					<div id="user-dropdown" class="user-dropdown hidden">
+						<button id="btn-logout" class="dropdown-item">🚪 Logout</button>
+					</div>
+				</div>
+			</nav>
+		</div>
+	</header>
+
+	<main class="container auth-container">
+		<h1>🔐 Login</h1>
+		<form id="login-form" class="card">
+			<label>📧 Email</label>
+			<input type="email" id="email" class="input" placeholder="your.email@example.com" required />
+			<label>🔑 Password</label>
+			<input type="password" id="password" class="input" placeholder="Enter your password" required />
+			<button type="submit" class="btn" style="width: 100%; margin-top: 8px;">Login</button>
+			<p class="muted">No account? <a href="/register.html">Create one here</a></p>
+		</form>
+	</main>
+
+	<script>
+		window.addEventListener('DOMContentLoaded', () => {
+			window.App && window.App.loadLogin();
+		});
+	</script>
+</body>
+</html>
+

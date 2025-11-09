@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog Hub - Home</title>
+	<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+	<link rel="stylesheet" href="./assets/styles.css" />
+	<script defer src="./assets/app.js"></script>
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+            <a href="/index.html" class="logo">Blog Hub</a>
+			<nav class="nav">
+				<a id="nav-home" href="/index.html">Home</a>
+				<a id="nav-editor" href="/editor.html" class="auth-only hidden">New Post</a>
+				<a id="nav-login" href="/login.html" class="guest-only">Login</a>
+				<a id="nav-register" href="/register.html" class="guest-only">Register</a>
+				<span class="nav-spacer"></span>
+				<div class="user-menu auth-only hidden">
+					<button id="user-menu-toggle" class="user-menu-btn">
+						<img id="nav-avatar" class="nav-avatar" alt="avatar" />
+						<span id="nav-username" class="nav-username"></span>
+						<span class="dropdown-arrow">▼</span>
+					</button>
+					<input type="file" id="nav-avatar-input" class="hidden" accept="image/*" />
+					<div id="user-dropdown" class="user-dropdown hidden">
+						<button id="btn-logout" class="dropdown-item">🚪 Logout</button>
+					</div>
+				</div>
+			</nav>
+		</div>
+	</header>
+
+	<main class="container">
+        <h1>All Articles</h1>
+        <p class="muted" style="margin-bottom: 24px;">Discover and explore amazing articles from our community</p>
+        <div id="posts" class="feed"></div>
+	</main>
+
+	<script>
+		window.addEventListener('DOMContentLoaded', () => {
+			window.App && window.App.loadHome();
+		});
+	</script>
+</body>
+</html>
+
